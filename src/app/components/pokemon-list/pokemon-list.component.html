@@ -1,0 +1,82 @@
+<div class="sort-wrapper">
+  <div class="sort-by-wrapper">
+    <span class="sort-by-label">Sort by</span>
+    <div class="col">
+      <div ngbDropdown class="d-inline-block">
+        <button
+          type="button"
+          class="btn btn-outline-primary"
+          id="dropdownBasic1"
+          ngbDropdownToggle
+        >
+          {{ sortingColumn | titlecase }}
+        </button>
+        <div ngbDropdownMenu aria-labelledby="dropdownBasic1">
+          @for( column of sortingColumns; track column) {
+          <button ngbDropdownItem (click)="onSortColumn(column)">
+            {{ column | titlecase }}
+          </button>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="sort-direction-wrapper">
+    <span class="sort-direction-label">Direction</span>
+    <div class="col">
+      <div ngbDropdown class="d-inline-block">
+        <button
+          type="button"
+          class="btn btn-outline-primary"
+          id="dropdownBasic1"
+          ngbDropdownToggle
+        >
+          {{ sortingDirection === "asc" ? "Ascending" : "Descending" }}
+        </button>
+        <div ngbDropdownMenu aria-labelledby="dropdownBasic1">
+          @for( direction of sortingDirections; track direction) {
+          <button ngbDropdownItem (click)="onSortDirection(direction)">
+            {{ direction === "asc" ? "Ascending" : "Descending" }}
+          </button>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="pokemon-list-wrapper">
+  @for (pokemon of pokemonList | slice: (page-1) * pageSize : page * pageSize;
+  track pokemon) {
+  <app-pokemon-card [pokemon]="pokemon"></app-pokemon-card>
+  }
+</div>
+
+<div class="pagination-wrapper">
+  <div class="page-size-selector">
+    <div class="col">
+      <div ngbDropdown class="d-inline-block">
+        <button
+          type="button"
+          class="btn btn-outline-primary"
+          id="dropdownBasic1"
+          ngbDropdownToggle
+        >
+          Page Size: {{ pageSize }}
+        </button>
+        <div ngbDropdownMenu aria-labelledby="dropdownBasic1">
+          @for( size of pageSizeOptions; track size) {
+          <button ngbDropdownItem (click)="onPageSizeChange(size)">
+            {{ size }}
+          </button>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+  <ngb-pagination
+    [(page)]="page"
+    [pageSize]="pageSize"
+    [collectionSize]="pokemonList.length"
+  />
+</div>

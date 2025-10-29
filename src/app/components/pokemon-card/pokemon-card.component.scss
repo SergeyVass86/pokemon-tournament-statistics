@@ -1,0 +1,123 @@
+:host {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px;
+    width: 350px;
+    background-color: #ffffff;
+
+    .pokemon-card-header {
+        display: flex;
+        width: 100%;
+        justify-content: space-between;
+
+        .header-left {
+            .pokemon-card-type {
+                span {
+                    padding: 5px 10px;
+                    border-radius: 8px;
+                    color: #ffffff;
+                    background-color: #c7c1c1;
+                }
+                .water {
+                    background-color: #2196f3;
+                }
+                .fire {
+                    background-color: #f44336;
+                }
+                .grass {
+                    background-color: #4caf50;
+                }
+                .electric {
+                    background-color: #ffcb3b;
+                }
+                .ghost, .psychic, .poison {
+                    background-color: #9c27b0;
+                }
+                .fighting {
+                    background-color: #ff5722;
+                }
+                .dark {
+                    background-color: #607d8b;
+                }
+                .normal {
+                    background-color: #9e9e9e;
+                }
+                .rock {
+                    background-color: #795548;
+                }
+                .bug {
+                    background-color: #8bc34a;
+                }
+                .ground {
+                    background-color: #ff9800;
+                }
+                .dragon {
+                    background-color: #3f51b5;
+                }
+            }
+
+            .pokemon-card-name {
+                font-size: 1.1em;
+                font-weight: bold;
+                margin-top: 5px;
+            }
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+
+            .pokemon-card-image {
+                width: 50px;
+                height: 50px;
+                border-radius: 50%;
+                background-color: #f0f0f0;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                padding: 10px;
+            }
+        }
+    }
+
+    .pokemon-card-results {
+        display: flex;
+        width: 100%;
+        justify-content: space-around;
+        margin-top: 15px;
+
+        .result-tile {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            background-color: #f0f0f0;
+            width: 30%;
+            padding: 10px;
+            border-radius: 8px;
+
+            .wins {
+                color: #4caf50;
+            }
+            .losses {
+                color: #f44336;
+            }
+            .ties {
+                color: #2e4cf5;
+            }
+        }
+    }
+
+    .pokemon-card-winrate {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        margin-top: 15px;
+
+        .winrate-header {
+            display: flex;
+            justify-content: space-between;
+        }
+    }
+}
