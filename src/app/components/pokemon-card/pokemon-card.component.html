@@ -2,6 +2,7 @@
   <div class="header-left">
     <div class="pokemon-card-type">
       <span [ngClass]="pokemon.type">{{ pokemon.type | titlecase }}</span>
+      <i [ngClass]="'bi bi-trophy-fill trophy-icon-' + progressBarType"></i>
     </div>
     <div class="pokemon-card-name">{{ pokemon.name | titlecase }}</div>
   </div>

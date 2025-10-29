@@ -62,6 +62,33 @@
                 font-weight: bold;
                 margin-top: 5px;
             }
+
+            i {
+                margin-inline-start: 5px;
+
+            }
+
+            .trophy-icon-{
+                &success {
+                    color: #dabf2c;
+                }
+
+                &primary {
+                    color: #283cf1;
+                }
+
+                &info {
+                    color: #2ec5f5;
+                }
+
+                &warning {
+                    color: #f5a42e;
+                }
+
+                &danger {
+                    color: #f54242;
+                }
+            }
         }
 
         .header-right {
