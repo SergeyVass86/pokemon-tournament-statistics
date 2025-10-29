@@ -23,22 +23,24 @@ export class TournamentService {
     return this.pokemonResultsSignal;
   }
 
+  /**
+   * Starts a tournament by simulating all unique battles between Pokemon.
+   * Clones input Pokemon to avoid mutating external state.
+   * @param pokemons Map<number, TournamentPokemon>
+   */
   startTournament(pokemons: Map<number, TournamentPokemon>): void {
-    // initalize the battles map
-    const battles: Map<number, Set<number>> = new Map();
-    const ids = Array.from(pokemons.keys());
-    for (const pokemonId of ids) {
-      battles.set(pokemonId, new Set(ids.filter((id) => id !== pokemonId)));
-    }
+    // Clone input Pokemon to avoid mutating originals
+    const clonedPokemons = new Map<number, TournamentPokemon>();
+    pokemons.forEach((p, id) => {
+      clonedPokemons.set(id, { ...p, wins: 0, losses: 0, ties: 0, winRate: 0 });
+    });
 
-    // simulate battles
-    for (const pokemonAId of battles.keys()) {
-      const opponents = battles.get(pokemonAId);
-      if (!opponents) continue;
-
-      for (const pokemonBId of opponents.values()) {
-        const pokemonA = pokemons.get(pokemonAId);
-        const pokemonB = pokemons.get(pokemonBId);
+    const ids = Array.from(clonedPokemons.keys());
+    // Simulate each unique battle only once (i < j)
+    for (let i = 0; i < ids.length; i++) {
+      for (let j = i + 1; j < ids.length; j++) {
+        const pokemonA = clonedPokemons.get(ids[i]);
+        const pokemonB = clonedPokemons.get(ids[j]);
         if (!pokemonA || !pokemonB) continue;
 
         const result = this.simulateBattle(pokemonA, pokemonB);
@@ -52,39 +54,31 @@ export class TournamentService {
           pokemonA.ties++;
           pokemonB.ties++;
         }
-
-        // Remove pokemonB from pokemonA's battle list to avoid duplicate battles
-        opponents.delete(pokemonBId);
-        // Also remove pokemonA from pokemonB's battle list
-        const opponentsB = battles.get(pokemonBId);
-        if (opponentsB) {
-          opponentsB.delete(pokemonAId);
-        }
       }
     }
 
-    const results = Array.from(pokemons.values());
+    const results = Array.from(clonedPokemons.values());
     // Calculate win rates
     results.forEach((pokemon) => {
-      const totalBattles = pokemon.wins + pokemon.losses + pokemon.ties; // this is a known value, but could be changed
-      pokemon.winRate =
-        totalBattles > 0 ? Math.floor((pokemon.wins / totalBattles) * 100) : 0;
+      const totalBattles = pokemon.wins + pokemon.losses + pokemon.ties;
+      pokemon.winRate = totalBattles > 0 ? Math.floor((pokemon.wins / totalBattles) * 100) : 0;
     });
 
-    this.pokemonResultsSignal.set(results.sort((a, b) => b.wins - a.wins)); // sort by wins descending by default
+    // Sort by wins descending by default
+    this.pokemonResultsSignal.set(results.sort((a, b) => b.wins - a.wins));
   }
 
   /**
-   *
-   * @param pokemonA
-   * @param pokemonB
-   *
-   * @returns 0 - tie, 1 - pokemonA wins, 2 - polemonB wins
+   * Simulates a battle between two Pokémon.
+   * @param pokemonA TournamentPokemon
+   * @param pokemonB TournamentPokemon
+   * @returns 0 - tie, 1 - pokemonA wins, 2 - pokemonB wins
    */
   private simulateBattle(
     pokemonA: TournamentPokemon,
     pokemonB: TournamentPokemon
   ): number {
+    // Type advantage or higher base experience wins
     if (
       this.battleRulesMap.get(pokemonA.type) === pokemonB.type ||
       pokemonA.baseExperience > pokemonB.baseExperience
