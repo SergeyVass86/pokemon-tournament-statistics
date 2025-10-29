@@ -23,8 +23,6 @@ import { PokemonCardComponent } from '../pokemon-card/pokemon-card.component';
 })
 export class PokemonListComponent {
   protected pokemonList: TournamentPokemon[] = [];
-  protected page = 1;
-  protected pageSize = 8;
   protected pageSizeOptions = [4, 8, 12, 16];
   protected sortingColumn: keyof TournamentPokemon = 'wins';
   protected sortingDirection: 'asc' | 'desc' = 'desc';
@@ -36,7 +34,9 @@ export class PokemonListComponent {
     'id',
   ];
   protected sortingDirections: ('asc' | 'desc')[] = ['asc', 'desc'];
-
+  public page = 1;
+  public pageSize = 8;
+  
   constructor(
     private pokemonService: PokemonApiService,
     private tournamentService: TournamentService
@@ -54,17 +54,17 @@ export class PokemonListComponent {
     });
   }
 
-  protected onPageSizeChange(size: number): void {
+  public onPageSizeChange(size: number): void {
     this.pageSize = size;
     this.page = 1; // Reset to first page when page size changes
   }
 
-  protected onSortColumn(column: keyof TournamentPokemon): void {
+  public onSortColumn(column: keyof TournamentPokemon): void {
     this.sortingColumn = column;
     this.sortPokemonList();
   }
 
-  protected onSortDirection(direction: 'asc' | 'desc'): void {
+  public onSortDirection(direction: 'asc' | 'desc'): void {
     this.sortingDirection = direction;
     this.sortPokemonList();
   }

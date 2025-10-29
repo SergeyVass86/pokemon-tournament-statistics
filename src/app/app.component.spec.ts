@@ -8,22 +8,31 @@ describe('AppComponent', () => {
     }).compileComponents();
   });
 
-  it('should create the app', () => {
-    const fixture = TestBed.createComponent(AppComponent);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
-  });
-
-  it(`should have the 'PokemonStatistics' title`, () => {
-    const fixture = TestBed.createComponent(AppComponent);
-    const app = fixture.componentInstance;
-    expect(app.title).toEqual('PokemonStatistics');
-  });
-
-  it('should render title', () => {
+  it('should render header text', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, PokemonStatistics');
+    expect(compiled.querySelector('.app-header h6')?.textContent).toContain(
+      'Tournament Statistics'
+    );
+    expect(compiled.querySelector('.app-header h1')?.textContent).toContain(
+      'Pokemon Leage'
+    );
+  });
+
+  it('should render description paragraph', () => {
+    const fixture = TestBed.createComponent(AppComponent);
+    fixture.detectChanges();
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.querySelector('.app-header p')?.textContent).toContain(
+      'Explore performance statistics from the latest Pokemon: tournament'
+    );
+  });
+
+  it('should contain a router-outlet', () => {
+    const fixture = TestBed.createComponent(AppComponent);
+    fixture.detectChanges();
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.querySelector('router-outlet')).not.toBeNull();
   });
 });
