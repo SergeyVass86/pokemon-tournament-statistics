@@ -11,7 +11,7 @@ import { TournamentPokemon } from '../../models/tournament-pokemon.model';
 })
 export class PokemonCardComponent implements OnInit {
   @Input() pokemon!: TournamentPokemon;
-  protected progressBarType = 'dark;';
+  protected progressBarType = 'dark';
 
   private winRateRanges = [
     { min: 0, max: 20, type: 'danger' },
