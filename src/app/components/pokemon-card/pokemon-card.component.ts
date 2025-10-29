@@ -1,5 +1,5 @@
 import { CommonModule, NgClass, TitleCasePipe } from '@angular/common';
-import { Component, Input } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { NgbProgressbarModule } from '@ng-bootstrap/ng-bootstrap';
 import { TournamentPokemon } from '../../models/tournament-pokemon.model';
 
@@ -9,8 +9,9 @@ import { TournamentPokemon } from '../../models/tournament-pokemon.model';
   templateUrl: './pokemon-card.component.html',
   styleUrl: './pokemon-card.component.scss',
 })
-export class PokemonCardComponent {
+export class PokemonCardComponent implements OnInit {
   @Input() pokemon!: TournamentPokemon;
+  protected progressBarType = 'dark;';
 
   private winRateRanges = [
     { min: 0, max: 20, type: 'danger' },
@@ -20,11 +21,12 @@ export class PokemonCardComponent {
     { min: 80, max: 101, type: 'success' },
   ];
 
-  get progressBarType(): string {
-    return (
+  constructor() {}
+
+  ngOnInit(): void {
+    this.progressBarType =
       this.winRateRanges.find(
         (r) => this.pokemon.winRate >= r.min && this.pokemon.winRate < r.max
-      )?.type || 'dark'
-    );
+      )?.type || 'dark';
   }
 }
